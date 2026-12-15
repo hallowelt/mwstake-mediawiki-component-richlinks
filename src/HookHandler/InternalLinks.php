@@ -108,20 +108,20 @@ class InternalLinks implements
 		}
 
 		$username = $user->getName();
-		$text = HtmlArmor::getHtml( $text );
+		$rawText = $text instanceof HtmlArmor ? HtmlArmor::getHtml( $text ) : $text;
 
-		// `$text` can be "<bdi>WikiSysop</bdi>" - we must clean it for comparison
-		$bdiWrapped = strpos( $text, '<bdi>' ) === 0;
-		$strippedText = strip_tags( $text );
+		// `$rawText` can be "<bdi>WikiSysop</bdi>" - we must clean it for comparison
+		$bdiWrapped = strpos( $rawText, '<bdi>' ) === 0;
+		$strippedText = strip_tags( $rawText );
 		if ( $username === $strippedText ) {
 			$realname = $user->getRealName();
 			if ( !empty( $realname ) ) {
-				$text = $realname;
-
 				if ( $bdiWrapped ) {
 					$text = new HtmlArmor(
-						Html::element( 'bdi', [], $text )
+						Html::element( 'bdi', [], $realname )
 					);
+				} else {
+					$text = $realname;
 				}
 			}
 		}

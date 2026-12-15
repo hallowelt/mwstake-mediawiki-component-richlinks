@@ -7,7 +7,7 @@ if ( defined( 'MWSTAKE_MEDIAWIKI_COMPONENT_RICHLINKS_VERSION' ) ) {
 	return;
 }
 
-define( 'MWSTAKE_MEDIAWIKI_COMPONENT_RICHLINKS_VERSION', '1.1.1' );
+define( 'MWSTAKE_MEDIAWIKI_COMPONENT_RICHLINKS_VERSION', '1.1.2' );
 
 MWStake\MediaWiki\ComponentLoader\Bootstrapper::getInstance()
 ->register( 'richlinks', static function () {
